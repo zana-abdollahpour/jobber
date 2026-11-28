@@ -4,8 +4,9 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider      = "prisma-client"
+  binaryTargets = ["native", "debian-openssl-1.1.x"]
+  output        = "../src/generated/prisma"
 }
 
 datasource db {

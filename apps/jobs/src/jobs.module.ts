@@ -1,24 +1,30 @@
 import { Module } from '@nestjs/common';
 import { ClientsModule, Transport } from '@nestjs/microservices';
 import { DiscoveryModule } from '@nestjs/core';
+import { ConfigService } from '@nestjs/config';
+
+import { PulsarModule } from '@jobber/pulsar';
 
 import { JobsService } from './jobs.service';
 import { FibonacciJob } from './jobs/fibonacci/fibonacci.job';
 import { JobsResolver } from './jobs.resolver';
-import { PulsarModule } from '@jobber/pulsar';
 
 @Module({
   imports: [
     DiscoveryModule,
     PulsarModule,
-    ClientsModule.register([
+    ClientsModule.registerAsync([
       {
         name: 'auth',
-        transport: Transport.GRPC,
-        options: {
-          package: 'auth',
-          protoPath: require.resolve('@jobber/grpc/auth.proto'),
-        },
+        inject: [ConfigService],
+        useFactory: (configService: ConfigService) => ({
+          transport: Transport.GRPC,
+          options: {
+            url: configService.getOrThrow('AUTH_GRPC_SERVICE_URL'),
+            package: 'auth',
+            protoPath: require.resolve('@jobber/grpc/auth.proto'),
+          },
+        }),
       },
     ]),
   ],

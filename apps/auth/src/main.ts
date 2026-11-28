@@ -1,5 +1,6 @@
 import 'module-alias/register';
 import { NestFactory } from '@nestjs/core';
+import { ConfigService } from '@nestjs/config';
 import { GrpcOptions, Transport } from '@nestjs/microservices';
 
 import { init } from '@jobber/nestjs';
@@ -14,6 +15,7 @@ async function bootstrap() {
   app.connectMicroservice<GrpcOptions>({
     transport: Transport.GRPC,
     options: {
+      url: app.get(ConfigService).getOrThrow('AUTH_GRPC_SERVICE_URL'),
       package: AUTH_PACKAGE_NAME,
       protoPath: require.resolve('@jobber/grpc/auth.proto'),
     },
