@@ -4,6 +4,7 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 
 import { LoggerModule } from '@jobber/nestjs';
+import { GqlLoggingPlugin } from '@jobber/graphql';
 
 import { JobsModule } from './jobs.module';
 
@@ -14,6 +15,7 @@ import { JobsModule } from './jobs.module';
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       autoSchemaFile: true,
+      plugins: [new GqlLoggingPlugin()],
     }),
     JobsModule,
   ],

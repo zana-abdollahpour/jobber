@@ -3,7 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 
-import { GqlContext } from '@jobber/graphql';
+import { GqlContext, GqlLoggingPlugin } from '@jobber/graphql';
 import { LoggerModule } from '@jobber/nestjs';
 
 import { PrismaModule } from './prisma/prisma.module';
@@ -20,6 +20,7 @@ import { AuthController } from './iam/authentication/authentication.controller';
       driver: ApolloDriver,
       context: ({ req, res }: GqlContext) => ({ req, res }),
       autoSchemaFile: true,
+      plugins: [new GqlLoggingPlugin()],
     }),
     LoggerModule,
     PrismaModule,
