@@ -65,6 +65,7 @@ export class PulsarClient implements OnModuleDestroy {
     const consumer = await this.client.subscribe({
       topic,
       listener,
+      subscriptionType: 'Shared',
       subscription: this.APP_SUBSCRIPTION_NAME,
     });
 
