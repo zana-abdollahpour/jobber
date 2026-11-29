@@ -7,6 +7,7 @@ import { LoggerModule } from '@jobber/nestjs';
 import { GqlLoggingPlugin } from '@jobber/graphql';
 
 import { JobsModule } from './jobs.module';
+import { UploadsModule } from './uploads/uploads.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { JobsModule } from './jobs.module';
       plugins: [new GqlLoggingPlugin()],
     }),
     JobsModule,
+    UploadsModule,
   ],
 })
 export class AppModule {}
