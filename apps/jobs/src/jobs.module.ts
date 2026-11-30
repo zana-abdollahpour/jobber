@@ -7,8 +7,9 @@ import { Packages } from '@jobber/grpc';
 import { PulsarModule } from '@jobber/pulsar';
 
 import { JobsService } from './jobs.service';
-import { FibonacciJob } from './jobs/fibonacci/fibonacci.job';
 import { JobsResolver } from './jobs.resolver';
+import { FibonacciJob } from './jobs/fibonacci/fibonacci.job';
+import { LoadProductsJob } from './jobs/products/load-products.job';
 
 @Module({
   imports: [
@@ -29,6 +30,6 @@ import { JobsResolver } from './jobs.resolver';
       },
     ]),
   ],
-  providers: [JobsResolver, JobsService, FibonacciJob],
+  providers: [JobsResolver, JobsService, FibonacciJob, LoadProductsJob],
 })
 export class JobsModule {}

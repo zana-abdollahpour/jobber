@@ -93,7 +93,10 @@ export class PulsarClient implements OnModuleDestroy {
       throw new Error('PulsarClient is shutting down; cannot create producer');
     }
 
-    const producer = await this.client.createProducer({ topic });
+    const producer = await this.client.createProducer({
+      topic,
+      blockIfQueueFull: true,
+    });
 
     // Guard against a shutdown that raced with createProducer: if closing flipped
     // while we were awaiting, close the producer we just made instead of leaking it.

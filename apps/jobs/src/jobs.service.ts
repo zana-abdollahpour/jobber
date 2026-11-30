@@ -10,6 +10,8 @@ import {
 import { JobMetadataDecorator } from './decorators/job.decorator';
 import { JobMetadata } from './interfaces/job-metadata.interface';
 import { AbstractJob } from './jobs/job.abstract';
+import { readFileSync } from 'fs';
+import { UPLOAD_FILE_PATH } from './uploads/constants';
 
 interface DiscoveredJob {
   wrapper: InstanceWrapper;
@@ -36,6 +38,22 @@ export class JobsService implements OnModuleInit {
     }));
   }
 
+  private getFile(fileName?: string) {
+    if (!fileName) {
+      return;
+    }
+
+    try {
+      return JSON.parse(
+        readFileSync(`${UPLOAD_FILE_PATH}/${fileName}`, 'utf-8'),
+      );
+    } catch (err) {
+      throw new InternalServerErrorException(
+        `Failed to read file: ${fileName}`,
+      );
+    }
+  }
+
   async executeJob(name: string, data: object) {
     const job = this.jobs.find((job) => job.meta.name === name);
 
@@ -49,7 +67,10 @@ export class JobsService implements OnModuleInit {
       );
     }
 
-    await job.wrapper.instance.execute(data, job.meta.name);
+    await job.wrapper.instance.execute(
+      'fileName' in data ? this.getFile(data.fileName as string) : data,
+      job.meta.name,
+    );
 
     return job.meta;
   }
