@@ -8,15 +8,6 @@
   "references": [
     {
       "path": "../../libs/nestjs/tsconfig.lib.json"
-    },
-    {
-      "path": "../../libs/graphql/tsconfig.lib.json"
-    },
-    {
-      "path": "../../libs/pulsar/tsconfig.lib.json"
-    },
-    {
-      "path": "../../libs/grpc/tsconfig.lib.json"
     }
   ]
 }
