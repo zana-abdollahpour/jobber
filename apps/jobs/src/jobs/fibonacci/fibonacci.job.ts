@@ -5,6 +5,7 @@ import { Jobs } from '@jobber/nestjs';
 
 import { Job } from '../../decorators/job.decorator';
 import { AbstractJob } from '../job.abstract';
+import { PrismaService } from '../../prisma/prisma.service';
 
 @Job({
   name: Jobs.FIBONACCI,
@@ -13,8 +14,8 @@ import { AbstractJob } from '../job.abstract';
 export class FibonacciJob extends AbstractJob<FibonacciMessage> {
   protected messageClass = FibonacciMessage;
 
-  constructor(pulsarClient: PulsarClient) {
-    super(pulsarClient);
+  constructor(pulsarClient: PulsarClient, prismaService: PrismaService) {
+    super(pulsarClient, prismaService);
   }
 
   public async execute() {

@@ -8,6 +8,7 @@ import { GqlLoggingPlugin } from '@jobber/graphql';
 
 import { JobsModule } from './jobs.module';
 import { UploadsModule } from './uploads/uploads.module';
+import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { UploadsModule } from './uploads/uploads.module';
     }),
     JobsModule,
     UploadsModule,
+    PrismaModule,
   ],
 })
 export class AppModule {}

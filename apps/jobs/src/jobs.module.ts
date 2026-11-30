@@ -10,11 +10,13 @@ import { JobsService } from './jobs.service';
 import { JobsResolver } from './jobs.resolver';
 import { FibonacciJob } from './jobs/fibonacci/fibonacci.job';
 import { LoadProductsJob } from './jobs/products/load-products.job';
+import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
   imports: [
     DiscoveryModule,
     PulsarModule,
+    PrismaModule,
     ClientsModule.registerAsync([
       {
         name: Packages.AUTH,
