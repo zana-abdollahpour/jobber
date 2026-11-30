@@ -1,16 +1,17 @@
 import { PulsarClient } from '@jobber/pulsar';
 
+import { FibonacciMessage } from '@jobber/pulsar';
+import { Jobs } from '@jobber/nestjs';
+
 import { Job } from '../../decorators/job.decorator';
 import { AbstractJob } from '../job.abstract';
-import { FibonacciData } from './fibonacci-data.message';
-import { Type } from '@nestjs/common';
 
 @Job({
-  name: 'Fibonacci',
+  name: Jobs.FIBONACCI,
   description: 'Generates a Fibonacci sequence and stores it in the database',
 })
-export class FibonacciJob extends AbstractJob<FibonacciData> {
-  protected messageClass = FibonacciData;
+export class FibonacciJob extends AbstractJob<FibonacciMessage> {
+  protected messageClass = FibonacciMessage;
 
   constructor(pulsarClient: PulsarClient) {
     super(pulsarClient);

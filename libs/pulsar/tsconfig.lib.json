@@ -6,6 +6,9 @@
     "tsBuildInfoFile": "../../dist/libs/pulsar/tsconfig.lib.tsbuildinfo",
     "emitDeclarationOnly": false,
     "forceConsistentCasingInFileNames": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strictPropertyInitialization": false,
     "types": ["node"]
   },
   "include": ["src/**/*.ts"],
