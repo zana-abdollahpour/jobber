@@ -2,7 +2,6 @@ import { Controller, UseInterceptors } from '@nestjs/common';
 
 import {
   CreateProductRequest,
-  CreateProductResponse,
   GrpcLoggingInterceptor,
   ProductsServiceController,
   ProductsServiceControllerMethods,

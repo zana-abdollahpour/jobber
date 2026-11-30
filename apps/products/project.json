@@ -27,7 +27,10 @@
       }
     },
     "migrate-drizzle": {
-      "command": "drizzle-kit migrate"
+      "command": "drizzle-kit migrate",
+      "options": {
+        "cwd": "{projectRoot}"
+      }
     }
   }
 }

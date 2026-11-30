@@ -4,6 +4,7 @@ import { LoggerModule } from '@jobber/nestjs';
 import { ConfigModule } from '@nestjs/config';
 import { DatabaseModule } from './database/database.module';
 import { ProductsModule } from './products/products.module';
+import { CategoriesModule } from './categories/categories.module';
 
 @Module({
   imports: [
@@ -11,6 +12,7 @@ import { ProductsModule } from './products/products.module';
     LoggerModule,
     DatabaseModule,
     ProductsModule,
+    CategoriesModule,
   ],
 })
 export class AppModule {}
