@@ -1,6 +1,8 @@
 import { IsNotEmpty, IsNumber } from 'class-validator';
 
-export class FibonacciMessage {
+import { JobMessage } from './job.message.js';
+
+export class FibonacciMessage extends JobMessage {
   @IsNumber()
   @IsNotEmpty()
   iterations!: number;

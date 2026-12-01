@@ -6,10 +6,12 @@ import { PulsarModule } from '@jobber/pulsar';
 import { Packages } from '@jobber/grpc';
 
 import { LoadProductsConsumer } from './load-products.consumer';
+import { JobClientsModule } from '../job-clients.module';
 
 @Module({
   imports: [
     PulsarModule,
+    JobClientsModule,
     ClientsModule.registerAsync([
       {
         name: Packages.PRODUCTS,
