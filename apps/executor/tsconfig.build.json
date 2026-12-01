@@ -8,10 +8,13 @@
   "exclude": ["node_modules", "test", "dist", "**/*spec.ts"],
   "references": [
     {
-      "path": "../../libs/nestjs/tsconfig.lib.json"
+      "path": "../../libs/grpc/tsconfig.lib.json"
     },
     {
       "path": "../../libs/pulsar/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/nestjs/tsconfig.lib.json"
     }
   ]
 }

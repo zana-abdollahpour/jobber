@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { DiscoveryService } from '@nestjs/core';
 import { InstanceWrapper } from '@nestjs/core/internal';
 import {
@@ -10,8 +11,9 @@ import {
 import { JobMetadataDecorator } from './decorators/job.decorator';
 import { JobMetadata } from './interfaces/job-metadata.interface';
 import { AbstractJob } from './jobs/job.abstract';
-import { readFileSync } from 'fs';
 import { UPLOAD_FILE_PATH } from './uploads/constants';
+import { PrismaService } from './prisma/prisma.service';
+import { JobStatus } from './models/job-status.enum';
 
 interface DiscoveredJob {
   wrapper: InstanceWrapper;
@@ -22,7 +24,10 @@ interface DiscoveredJob {
 export class JobsService implements OnModuleInit {
   private jobs: DiscoveredJob[] = [];
 
-  constructor(private readonly discoveryService: DiscoveryService) {}
+  constructor(
+    private readonly discoveryService: DiscoveryService,
+    private readonly prismaService: PrismaService,
+  ) {}
 
   async onModuleInit() {
     const wrappers = this.discoveryService.getProviders({
@@ -36,6 +41,51 @@ export class JobsService implements OnModuleInit {
         wrapper,
       ) as JobMetadata,
     }));
+  }
+
+  async acknowledge(jobId: number) {
+    const result = await this.prismaService.job.updateMany({
+      where: {
+        id: jobId,
+        ended: null,
+        completed: {
+          lt: this.prismaService.job.fields.size,
+        },
+      },
+      data: {
+        completed: {
+          increment: 1,
+        },
+      },
+    });
+
+    if (result.count === 0) {
+      const job = await this.prismaService.job.findUnique({
+        where: { id: jobId },
+      });
+
+      if (!job) {
+        throw new BadRequestException(`Job with id ${jobId} not found`);
+      }
+
+      return job;
+    }
+
+    const job = await this.prismaService.job.findUnique({
+      where: { id: jobId },
+    });
+
+    if (job && job.completed >= job.size) {
+      return this.prismaService.job.update({
+        where: { id: jobId },
+        data: {
+          status: JobStatus.COMPLETED,
+          ended: new Date(),
+        },
+      });
+    }
+
+    return job;
   }
 
   private getFile(fileName?: string) {

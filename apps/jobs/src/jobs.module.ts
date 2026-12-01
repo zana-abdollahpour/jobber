@@ -11,6 +11,7 @@ import { JobsResolver } from './jobs.resolver';
 import { FibonacciJob } from './jobs/fibonacci/fibonacci.job';
 import { LoadProductsJob } from './jobs/products/load-products.job';
 import { PrismaModule } from './prisma/prisma.module';
+import { JobsController } from './jobs.controller';
 
 @Module({
   imports: [
@@ -33,5 +34,6 @@ import { PrismaModule } from './prisma/prisma.module';
     ]),
   ],
   providers: [JobsResolver, JobsService, FibonacciJob, LoadProductsJob],
+  controllers: [JobsController],
 })
 export class JobsModule {}
