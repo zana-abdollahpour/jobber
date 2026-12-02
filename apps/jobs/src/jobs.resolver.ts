@@ -4,12 +4,25 @@ import { UseGuards } from '@nestjs/common';
 import { GqlAuthGuard } from '@jobber/graphql';
 
 import { JobsService } from './jobs.service';
-import { Job } from './models/job.model';
+import { JobMetadata } from './models/job-metadata.model';
 import { ExecuteJobInput } from './dtos/execute-job.input';
+import { Job } from './models/job.model';
 
 @Resolver()
 export class JobsResolver {
   constructor(private readonly jobsService: JobsService) {}
+
+  @UseGuards(GqlAuthGuard)
+  @Query(() => [JobMetadata], { name: 'jobsMetadata' })
+  async getJobMetadata() {
+    return this.jobsService.getJobMetadata();
+  }
+
+  @UseGuards(GqlAuthGuard)
+  @Query(() => Job, { name: 'job' })
+  async getJob(@Args('id') id: number) {
+    return this.jobsService.getJob(id);
+  }
 
   @UseGuards(GqlAuthGuard)
   @Query(() => [Job], { name: 'jobs' })

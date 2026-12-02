@@ -29,6 +29,14 @@ export class JobsService implements OnModuleInit {
     private readonly prismaService: PrismaService,
   ) {}
 
+  async getJob(id: number) {
+    return this.prismaService.job.findUnique({ where: { id } });
+  }
+
+  async getJobs() {
+    return this.prismaService.job.findMany();
+  }
+
   async onModuleInit() {
     const wrappers = this.discoveryService.getProviders({
       metadataKey: JobMetadataDecorator.KEY,
@@ -117,15 +125,13 @@ export class JobsService implements OnModuleInit {
       );
     }
 
-    await job.wrapper.instance.execute(
+    return job.wrapper.instance.execute(
       'fileName' in data ? this.getFile(data.fileName as string) : data,
       job.meta.name,
     );
-
-    return job.meta;
   }
 
-  getJobs() {
+  getJobMetadata() {
     return this.jobs.map((job) => job.meta);
   }
 }

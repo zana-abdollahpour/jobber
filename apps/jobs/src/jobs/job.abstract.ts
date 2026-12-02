@@ -61,5 +61,6 @@ export abstract class AbstractJob<TData extends object>
     } else {
       await this.send({ ...data, jobId: job.id });
     }
+    return job;
   }
 }
