@@ -5,7 +5,10 @@ import cookieParser from 'cookie-parser';
 
 const GLOBAL_PREFIX = 'api';
 
-export async function init(app: INestApplication) {
+export async function init(
+  app: INestApplication,
+  globalPrefix = GLOBAL_PREFIX,
+) {
   const port = app.get(ConfigService).getOrThrow<number>('PORT');
 
   app.setGlobalPrefix(GLOBAL_PREFIX);

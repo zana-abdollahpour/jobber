@@ -20,6 +20,7 @@ import { AuthController } from './iam/authentication/authentication.controller';
       driver: ApolloDriver,
       context: ({ req, res }: GqlContext) => ({ req, res }),
       autoSchemaFile: true,
+      useGlobalPrefix: true,
       plugins: [new GqlLoggingPlugin()],
     }),
     LoggerModule,

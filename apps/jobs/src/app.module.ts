@@ -15,6 +15,7 @@ import { PrismaModule } from './prisma/prisma.module';
     ConfigModule.forRoot({ isGlobal: true }),
     LoggerModule,
     GraphQLModule.forRoot<ApolloDriverConfig>({
+      useGlobalPrefix: true,
       driver: ApolloDriver,
       autoSchemaFile: true,
       plugins: [new GqlLoggingPlugin()],
